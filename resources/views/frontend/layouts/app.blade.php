@@ -15,6 +15,83 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/plugins/fancybox.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
     <title>@yield('title', ($settings->cafe_name ?? 'MalCafe'))</title>
+    <style>
+        .malcafe-nav-dropdown {
+            position: relative;
+        }
+
+        .malcafe-more-btn {
+            position: relative;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            color: #231E41;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 100%;
+        }
+
+        .malcafe-more-btn i {
+            font-size: 10px;
+        }
+
+        .malcafe-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 190px;
+            padding: 12px 0;
+            margin-top: 0;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            z-index: 9999;
+        }
+
+        .malcafe-nav-dropdown:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            height: 24px;
+        }
+
+        .malcafe-nav-dropdown:hover .malcafe-dropdown-menu,
+        .malcafe-nav-dropdown:focus-within .malcafe-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .malcafe-dropdown-menu li {
+            display: block;
+            width: 100%;
+        }
+
+        .malcafe-dropdown-menu li a {
+            display: block;
+            padding: 10px 20px;
+            color: #231E41;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .malcafe-dropdown-menu li a:hover {
+            background: #F5C332;
+            color: #231E41;
+        }
+    </style>
     @stack('styles')
 </head>
 
@@ -48,13 +125,42 @@
                     <div class="sb-right-side">
                         <nav id="sb-dynamic-menu" class="sb-menu-transition">
                             <ul class="sb-navigation">
-                                <li class="{{ request()->routeIs('home') ? 'sb-active' : '' }}"><a href="{{ route('home') }}" data-no-swup>Home</a></li>
-                                <li class="{{ request()->routeIs('about') ? 'sb-active' : '' }}"><a href="{{ route('about') }}" data-no-swup>About</a></li>
-                                <li class="{{ request()->routeIs('menu') ? 'sb-active' : '' }}"><a href="{{ route('menu') }}" data-no-swup>Menu</a></li>
-                                <li class="{{ request()->routeIs('reservation.*') ? 'sb-active' : '' }}"><a href="{{ route('reservation.create') }}" data-no-swup>Reservation</a></li>
-                                <li class="{{ request()->routeIs('community.*') ? 'sb-active' : '' }}"><a href="{{ route('community.index') }}" data-no-swup>Community</a></li>
-                                <li class="{{ request()->routeIs('career.*') ? 'sb-active' : '' }}"><a href="{{ route('career.index') }}" data-no-swup>Career</a></li>
-                                <li><a href="{{ route('partnership') }}" data-no-swup>Partnership</a></li>
+                                <li class="{{ request()->routeIs('home') ? 'sb-active' : '' }}">
+                                    <a href="{{ route('home') }}" data-no-swup>Home</a>
+                                </li>
+
+                                <li class="{{ request()->routeIs('about') ? 'sb-active' : '' }}">
+                                    <a href="{{ route('about') }}" data-no-swup>About</a>
+                                </li>
+
+                                <li class="{{ request()->routeIs('menu') ? 'sb-active' : '' }}">
+                                    <a href="{{ route('menu') }}" data-no-swup>Menu</a>
+                                </li>
+
+                                <li class="{{ request()->routeIs('reservation.*') ? 'sb-active' : '' }}">
+                                    <a href="{{ route('reservation.create') }}" data-no-swup>Reservation</a>
+                                </li>
+
+                                <li class="malcafe-nav-dropdown {{ request()->routeIs('community.*', 'career.*', 'news.*') || request()->routeIs('partnership') ? 'sb-active' : '' }}">
+                                    <button type="button" class="malcafe-more-btn">
+                                        More <i class="fas fa-chevron-down"></i>
+                                    </button>
+
+                                    <ul class="malcafe-dropdown-menu">
+                                        <li>
+                                            <a href="{{ route('community.index') }}" data-no-swup>Community</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('career.index') }}" data-no-swup>Career</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('news.index') }}" data-no-swup>News</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('partnership') }}" data-no-swup>Partnership</a>
+                                        </li>
+                                    </ul>
+                                </li>
                             </ul>
                         </nav>
 
@@ -85,8 +191,8 @@
                         <h4>Gallery</h4><i class="fas fa-arrow-down"></i>
                     </div>
                     <ul class="sb-instagram sb-mb-30">
-                        @isset($galleries)
-                            @forelse ($galleries->take(6) as $gallery)
+                        @isset($infoBarGalleries)
+                            @forelse ($infoBarGalleries->take(6) as $gallery)
                                 <li><a href="{{ \Illuminate\Support\Facades\Storage::url($gallery->image) }}" data-fancybox="sidebar-gallery" data-no-swup><img src="{{ \Illuminate\Support\Facades\Storage::url($gallery->image) }}" alt="{{ $gallery->caption }}"></a></li>
                             @empty
                                 @foreach (range(1, 6) as $image)
@@ -133,7 +239,9 @@
         </div>
 
         <div id="sb-dynamic-content" class="sb-transition-fade">
-            @yield('content')
+            <main class="malcafe-page-content {{ request()->routeIs('home', 'menu', 'reservation.*') ? 'malcafe-page-content--flush' : '' }}">
+                @yield('content')
+            </main>
 
             <footer>
                 <div class="container">
@@ -191,6 +299,16 @@
     <script src="{{ asset('assets/frontend/js/plugins/mapbox.min.js') }}"></script>
     <script src="{{ asset('assets/frontend/js/plugins/fancybox.min.js') }}"></script>
     <script src="{{ asset('assets/frontend/js/main.js') }}"></script>
+    <script>
+        window.addEventListener('load', function () {
+            window.setTimeout(function () {
+                var preloader = document.querySelector('.sb-preloader');
+                if (preloader) {
+                    preloader.classList.add('sb-hidden');
+                }
+            }, 1800);
+        });
+    </script>
     @stack('scripts')
 </body>
 

@@ -4,28 +4,54 @@
 @section('page_title', 'Community Membership')
 
 @section('content')
-<div class="rounded-md border border-stone-200 bg-white p-5 shadow-sm">
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-            <thead class="border-b border-stone-200 text-xs uppercase text-slate-500"><tr><th class="py-3">Community</th><th>Leader</th><th>Members</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
-            <tbody class="divide-y divide-stone-100">
-                @foreach ($communities as $community)
-                    <tr>
-                        <td class="py-3"><p class="font-medium">{{ $community->community_name }}</p><p class="text-slate-500">{{ $community->description }}</p></td>
-                        <td>{{ $community->leader_name }}</td>
-                        <td>{{ $community->total_members }}</td>
-                        <td><span class="rounded-full bg-stone-100 px-2 py-1 text-xs capitalize">{{ $community->status }}</span></td>
-                        <td>
-                            <div class="flex justify-end gap-2">
-                                <form method="POST" action="{{ route('admin.communities.approve', $community) }}">@csrf @method('PATCH')<button class="rounded-md border border-stone-200 px-3 py-1.5">Approve</button></form>
-                                <form method="POST" action="{{ route('admin.communities.reject', $community) }}">@csrf @method('PATCH')<button class="rounded-md border border-stone-200 px-3 py-1.5">Reject</button></form>
-                            </div>
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-sm-flex align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Community registrations</h6>
+        <span class="badge badge-info">Minimum 10 members</span>
     </div>
-    <div class="mt-5">{{ $communities->links() }}</div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Community name</th>
+                        <th>Description</th>
+                        <th>Leader</th>
+                        <th>WhatsApp</th>
+                        <th>Members</th>
+                        <th>Status</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($communities as $community)
+                        <tr>
+                            <td class="font-weight-bold text-gray-900">{{ $community->community_name }}</td>
+                            <td class="text-muted">{{ $community->description ?: '-' }}</td>
+                            <td>{{ $community->leader_name }}</td>
+                            <td>{{ $community->leader_whatsapp ?: '-' }}</td>
+                            <td><span class="badge {{ $community->total_members >= 10 ? 'badge-success' : 'badge-danger' }}">{{ $community->total_members }}</span></td>
+                            <td><span class="badge badge-{{ ['pending' => 'warning', 'approved' => 'primary', 'rejected' => 'danger'][$community->status] ?? 'secondary' }} text-capitalize">{{ $community->status }}</span></td>
+                            <td class="text-right">
+                                <div class="btn-group btn-group-sm">
+                                    <form method="POST" action="{{ route('admin.communities.approve', $community) }}">
+                                        @csrf @method('PATCH')
+                                        <button class="btn btn-primary">Approve</button>
+                                    </form>
+                                    <form method="POST" action="{{ route('admin.communities.reject', $community) }}">
+                                        @csrf @method('PATCH')
+                                        <button class="btn btn-danger">Reject</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="7" class="text-center text-muted py-4">No community registrations.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4">{{ $communities->links() }}</div>
+    </div>
 </div>
 @endsection

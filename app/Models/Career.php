@@ -9,11 +9,13 @@ class Career extends Model
 {
     protected $fillable = [
         'title',
+        'department',
         'slug',
         'description',
         'requirements',
         'location',
         'employment_type',
+        'work_type',
         'is_active',
     ];
 

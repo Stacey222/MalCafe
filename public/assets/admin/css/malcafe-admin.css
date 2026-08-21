@@ -1,0 +1,22 @@
+.btn-group form {
+    display: inline-flex;
+}
+
+.btn-toolbar form {
+    display: inline-flex;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.card .form-group label {
+    font-weight: 700;
+    color: #4e73df;
+    font-size: .8rem;
+}
+
+.img-thumbnail {
+    background-color: #f8f9fc;
+}

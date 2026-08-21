@@ -16,7 +16,8 @@ class StoreCommunityRequest extends FormRequest
         return [
             'community_name' => ['required', 'string', 'max:255'],
             'leader_name' => ['required', 'string', 'max:255'],
-            'total_members' => ['required', 'integer', 'min:25'],
+            'leader_whatsapp' => ['required', 'string', 'max:30'],
+            'total_members' => ['required', 'integer', 'min:10'],
             'description' => ['nullable', 'string'],
         ];
     }

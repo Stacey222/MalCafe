@@ -8,6 +8,7 @@ class Testimonial extends Model
 {
     protected $fillable = [
         'customer_name',
+        'is_anonymous',
         'rating',
         'review',
         'avatar',
@@ -16,6 +17,7 @@ class Testimonial extends Model
     protected function casts(): array
     {
         return [
+            'is_anonymous' => 'boolean',
             'rating' => 'integer',
         ];
     }

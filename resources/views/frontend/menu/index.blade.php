@@ -5,14 +5,35 @@
 @section('content')
 <section class="sb-banner sb-banner-sm">
     <div class="sb-bg-1"><div></div></div>
+
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
                 <div class="sb-main-title-frame">
                     <div class="sb-main-title text-center">
+
                         <span class="sb-suptitle sb-mb-30">Fresh from MalCafe</span>
-                        <h1 class="sb-mb-30">Our <span>Menu</span></h1>
-                        <p class="sb-text sb-text-lg">Choose a category and explore active menu items from the dashboard.</p>
+
+                        <h1 class="sb-mb-30">
+                            Our <span>Menu</span>
+                        </h1>
+
+                        <p class="sb-text sb-text-lg sb-mb-30">
+                            Our menu is ready to accompany your days
+                        </p>
+
+                        <!-- Breadcrumb -->
+                        <div class="sb-breadcrumb">
+                            <ul class="sb-breadcrumbs">
+                                <li>
+                                    <a href="{{ route('home') }}">Home</a>
+                                </li>
+                                <li>
+                                    <a>Menu</a>
+                                </li>
+                            </ul>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -22,13 +43,8 @@
 
 <section class="sb-menu-section sb-p-90-60">
     <div class="container">
-        <div class="sb-filter mb-5">
-            <a href="{{ route('menu') }}" data-no-swup class="{{ ! $activeCategory ? 'sb-active' : '' }}">All</a>
-            @foreach ($categories as $category)
-                <a href="{{ route('menu', ['category' => $category->slug]) }}" data-no-swup class="{{ $activeCategory === $category->slug ? 'sb-active' : '' }}">
-                    {{ $category->name }}
-                </a>
-            @endforeach
+        <div class="text-center sb-mb-60">
+            <p class="sb-text sb-text-lg">Our menu is ready to accompany your days</p>
         </div>
 
         <div class="row">

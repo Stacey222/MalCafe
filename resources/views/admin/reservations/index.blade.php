@@ -4,44 +4,105 @@
 @section('page_title', 'Reservations')
 
 @section('content')
-<div class="rounded-md border border-stone-200 bg-white p-5 shadow-sm">
-    <form class="mb-5 flex flex-wrap gap-3">
-        <input type="date" name="date" value="{{ request('date') }}" class="rounded-md border-stone-300">
-        <select name="status" class="rounded-md border-stone-300">
-            <option value="">All status</option>
-            @foreach (['pending','approved','cancelled','completed'] as $status)
-                <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
-            @endforeach
-        </select>
-        <button class="rounded-md border border-stone-200 px-4 py-2 text-sm font-semibold">Filter</button>
-    </form>
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Reservations</h1>
+</div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-            <thead class="border-b border-stone-200 text-xs uppercase text-slate-500">
-                <tr><th class="py-3">Guest</th><th>Date</th><th>Area</th><th>Code</th><th>Status</th><th class="text-right">Actions</th></tr>
-            </thead>
-            <tbody class="divide-y divide-stone-100">
-                @foreach ($reservations as $reservation)
-                    <tr>
-                        <td class="py-3"><p class="font-medium">{{ $reservation->name }}</p><p class="text-slate-500">{{ $reservation->phone }} · {{ $reservation->guest_count }} guests</p><p class="text-slate-500">{{ $reservation->notes }}</p></td>
-                        <td>{{ $reservation->reservation_date?->format('d M Y') }}<br>{{ $reservation->reservation_time }}</td>
-                        <td class="capitalize">{{ $reservation->seating_area }}</td>
-                        <td>{{ $reservation->reservation_code ?? '-' }}</td>
-                        <td><span class="rounded-full bg-stone-100 px-2 py-1 text-xs capitalize">{{ $reservation->status }}</span></td>
-                        <td>
-                            <div class="flex flex-wrap justify-end gap-2">
-                                <a href="{{ $reservation->whatsapp_link }}" target="_blank" class="rounded-md border border-emerald-200 px-3 py-1.5 text-emerald-700">WA</a>
-                                <form method="POST" action="{{ route('admin.reservations.approve', $reservation) }}">@csrf @method('PATCH')<button class="rounded-md border border-stone-200 px-3 py-1.5">Approve</button></form>
-                                <form method="POST" action="{{ route('admin.reservations.cancel', $reservation) }}">@csrf @method('PATCH')<button class="rounded-md border border-stone-200 px-3 py-1.5">Cancel</button></form>
-                                <form method="POST" action="{{ route('admin.reservations.complete', $reservation) }}">@csrf @method('PATCH')<button class="rounded-md border border-stone-200 px-3 py-1.5">Complete</button></form>
-                            </div>
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <form class="form-row align-items-end">
+            <div class="form-group col-md-3 mb-md-0">
+                <label class="small font-weight-bold text-primary" for="date">Date</label>
+                <input id="date" type="date" name="date" value="{{ request('date') }}" class="form-control">
+            </div>
+            <div class="form-group col-md-3 mb-md-0">
+                <label class="small font-weight-bold text-primary" for="status">Status</label>
+                <select id="status" name="status" class="form-control">
+                    <option value="">All status</option>
+                    @foreach (['pending','approved','cancelled','completed'] as $status)
+                        <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-group col-md-2 mb-md-0">
+                <button class="btn btn-primary btn-block">
+                    <i class="fas fa-filter fa-sm mr-1"></i> Filter
+                </button>
+            </div>
+        </form>
     </div>
-    <div class="mt-5">{{ $reservations->links() }}</div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0" width="100%" cellspacing="0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Guest name</th>
+                        <th>WhatsApp</th>
+                        <th>Guest count</th>
+                        <th>Notes</th>
+                        <th>Date</th>
+                        <th>Area</th>
+                        <th>Code</th>
+                        <th>Status</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($reservations as $reservation)
+                        @php
+                            $statusClass = [
+                                'pending' => 'badge-warning',
+                                'approved' => 'badge-primary',
+                                'cancelled' => 'badge-danger',
+                                'completed' => 'badge-success',
+                            ][$reservation->status] ?? 'badge-secondary';
+                        @endphp
+                        <tr>
+                            <td class="font-weight-bold text-gray-900">{{ $reservation->name }}</td>
+                            <td>{{ $reservation->phone }}</td>
+                            <td><span class="badge badge-info">{{ $reservation->guest_count }} guests</span></td>
+                            <td class="text-muted">{{ $reservation->notes ?: '-' }}</td>
+                            <td>
+                                <span class="badge badge-light border text-gray-800">{{ $reservation->reservation_date?->format('d M Y') }}</span>
+                                <div class="small text-primary mt-1">{{ $reservation->reservation_time }}</div>
+                            </td>
+                            <td><span class="badge badge-secondary text-capitalize">{{ $reservation->seating_area }}</span></td>
+                            <td>{{ $reservation->reservation_code ?? '-' }}</td>
+                            <td><span class="badge {{ $statusClass }} text-capitalize">{{ $reservation->status }}</span></td>
+                            <td class="text-right">
+                                <div class="btn-toolbar justify-content-end" role="toolbar">
+                                    <div class="btn-group btn-group-sm mb-2 mr-2" role="group">
+                                        <a href="{{ $reservation->whatsapp_link }}" target="_blank" class="btn btn-success">
+                                            <i class="fab fa-whatsapp mr-1"></i> WA
+                                        </a>
+                                    </div>
+                                    <div class="btn-group btn-group-sm mb-2" role="group">
+                                        <form method="POST" action="{{ route('admin.reservations.approve', $reservation) }}">
+                                            @csrf @method('PATCH')
+                                            <button class="btn btn-primary">Approve</button>
+                                        </form>
+                                        <form method="POST" action="{{ route('admin.reservations.cancel', $reservation) }}">
+                                            @csrf @method('PATCH')
+                                            <button class="btn btn-danger">Cancel</button>
+                                        </form>
+                                        <form method="POST" action="{{ route('admin.reservations.complete', $reservation) }}">
+                                            @csrf @method('PATCH')
+                                            <button class="btn btn-warning">Complete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="9" class="text-center text-muted py-4">No reservations found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4">{{ $reservations->links() }}</div>
+    </div>
 </div>
 @endsection

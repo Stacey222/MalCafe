@@ -7,6 +7,7 @@ use App\Http\Controllers\Frontend\CommunityController;
 use App\Http\Controllers\Frontend\GalleryController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MenuController;
+use App\Http\Controllers\Frontend\NewsController;
 use App\Http\Controllers\Frontend\PartnershipController;
 use App\Http\Controllers\Frontend\ReservationController;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +23,11 @@ Route::get('/community', [CommunityController::class, 'index'])->name('community
 Route::post('/community', [CommunityController::class, 'store'])->name('community.store');
 Route::get('/career', [CareerController::class, 'index'])->name('career.index');
 Route::post('/career/apply', [CareerController::class, 'apply'])->name('career.apply');
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/partnership', PartnershipController::class)->name('partnership');
+Route::post('/partnership/inquiry', [PartnershipController::class, 'storeInquiry'])->name('partnership.inquiry.store');
+Route::post('/testimonials', [\App\Http\Controllers\Frontend\TestimonialController::class, 'store'])->name('testimonials.store');
 
 Route::get('/dashboard', function () {
     return redirect()->route('admin.dashboard');

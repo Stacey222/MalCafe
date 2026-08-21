@@ -9,6 +9,7 @@ class Community extends Model
     protected $fillable = [
         'community_name',
         'leader_name',
+        'leader_whatsapp',
         'total_members',
         'description',
         'status',

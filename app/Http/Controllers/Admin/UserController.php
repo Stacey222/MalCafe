@@ -40,6 +40,14 @@ class UserController extends Controller
         return back()->with('success', 'User role updated.');
     }
 
+    public function destroyRole(Role $role)
+    {
+        User::where('role_id', $role->id)->update(['role_id' => null]);
+        $role->delete();
+
+        return back()->with('success', 'Role deleted.');
+    }
+
     public function logs()
     {
         return view('admin.users.logs', [

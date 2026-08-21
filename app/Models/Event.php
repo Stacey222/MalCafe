@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
-    protected $fillable = ['title', 'description', 'event_date', 'is_active'];
+    protected $fillable = ['title', 'description', 'poster', 'status', 'event_date', 'event_url', 'is_active'];
 
     protected function casts(): array
     {

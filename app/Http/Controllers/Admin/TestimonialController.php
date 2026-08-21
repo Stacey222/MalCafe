@@ -20,10 +20,13 @@ class TestimonialController extends Controller
     {
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:255'],
+            'is_anonymous' => ['nullable', 'boolean'],
             'rating' => ['required', 'integer', 'between:1,5'],
             'review' => ['required', 'string'],
             'avatar' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
 
         if ($request->hasFile('avatar')) {
             $data['avatar'] = $request->file('avatar')->store('testimonials', 'public');
@@ -43,10 +46,13 @@ class TestimonialController extends Controller
     {
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:255'],
+            'is_anonymous' => ['nullable', 'boolean'],
             'rating' => ['required', 'integer', 'between:1,5'],
             'review' => ['required', 'string'],
             'avatar' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
 
         if ($request->hasFile('avatar')) {
             if ($testimonial->avatar) {

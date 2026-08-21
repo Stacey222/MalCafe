@@ -13,6 +13,7 @@ class CareerApplication extends Model
         'email',
         'phone',
         'message',
+        'photo_path',
         'cv_path',
         'status',
     ];

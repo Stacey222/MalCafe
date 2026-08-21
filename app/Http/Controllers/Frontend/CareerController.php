@@ -26,8 +26,11 @@ class CareerController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:30'],
             'message' => ['nullable', 'string'],
-            'cv_path' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:4096'],
+            'photo_path' => ['required', 'file', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'cv_path' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
         ]);
+
+        $validated['photo_path'] = $request->file('photo_path')->store('career-applications/photos', 'public');
 
         if ($request->hasFile('cv_path')) {
             $validated['cv_path'] = $request->file('cv_path')->store('career-applications', 'public');

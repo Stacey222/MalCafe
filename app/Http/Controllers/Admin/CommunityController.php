@@ -16,8 +16,12 @@ class CommunityController extends Controller
 
     public function approve(Community $community)
     {
-        if ($community->total_members < 25) {
-            return back()->withErrors(['community' => 'Community must have at least 25 members.']);
+        if ($community->total_members < 10) {
+            return back()->withErrors(['community' => 'Community must have at least 10 members.']);
+        }
+
+        if (blank($community->leader_whatsapp)) {
+            return back()->withErrors(['community' => 'Leader WhatsApp is required before approval.']);
         }
 
         $community->update(['status' => 'approved']);

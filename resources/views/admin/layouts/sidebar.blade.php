@@ -83,6 +83,13 @@
         </a>
     </li>
 
+    <li class="nav-item {{ request()->routeIs('admin.partnerships.*') || request()->routeIs('admin.partnership-inquiries.*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.partnerships.index') }}">
+            <i class="fas fa-fw fa-handshake"></i>
+            <span>Partnership</span>
+        </a>
+    </li>
+
     <li class="nav-item {{ request()->routeIs('admin.vip-members.*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.vip-members.index') }}">
             <i class="fas fa-fw fa-gem"></i>
@@ -93,6 +100,13 @@
     <hr class="sidebar-divider">
 
     <div class="sidebar-heading">Content</div>
+
+    <li class="nav-item {{ request()->routeIs('admin.baristas.*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.baristas.index') }}">
+            <i class="fas fa-fw fa-user-friends"></i>
+            <span>Baristas</span>
+        </a>
+    </li>
 
     <li class="nav-item {{ request()->routeIs('admin.careers.*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.careers.index') }}">

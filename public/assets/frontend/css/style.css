@@ -483,19 +483,22 @@ slider navigation
 breadcrumbs
 
 ***************************/
+.sb-breadcrumb {
+    display: inline-block;
+    background: #e9bc2e;
+    padding: 18px 35px;
+    font-weight: 700;
+    position: relative;
+    bottom: -35px;
+    z-index: 10;
+}
 .sb-breadcrumbs {
-  border: solid 2px #FFFFFF;
-  position: relative;
-  overflow: hidden;
-  max-width: 100%;
-  background-color: #F5C332;
-  display: inline-flex;
-  align-items: center;
-  font-weight: 500;
-  font-size: 14px;
-  padding: 0 20px;
-  height: 55px;
-  transition: 0.3s ease-in-out; }
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
   .sb-breadcrumbs li {
     white-space: nowrap;
     display: flex;
@@ -667,6 +670,49 @@ buttons
         filter: brightness(102%); }
   .sb-btn:focus {
     outline: inherit; }
+
+.sb-btn.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75em;
+  padding: 0 1.35em;
+  line-height: 1;
+}
+
+.sb-btn.btn-submit .btn-submit__text {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.sb-btn.btn-submit .btn-submit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.45em;
+  width: 1.45em;
+  height: 1.45em;
+  padding: 0;
+  line-height: 1;
+}
+
+.sb-btn.btn-submit .btn-submit__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sb-btn.btn-submit:disabled,
+.sb-btn.btn-submit[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(10%);
+}
 
 @media (max-width: 340px) {
   .sb-btn {
@@ -3851,6 +3897,24 @@ illustration 9
 /*# sourceMappingURL=style.css.map */
 
 /* MalCafe overrides */
+.malcafe-page-content {
+  padding-top: 130px;
+}
+
+.malcafe-page-content--flush {
+  padding-top: 0;
+}
+
+@media (max-width: 992px) {
+  .malcafe-page-content {
+    padding-top: 105px;
+  }
+
+  .malcafe-page-content--flush {
+    padding-top: 0;
+  }
+}
+
 .malcafe-reservation-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -3860,6 +3924,257 @@ illustration 9
 @media (max-width: 992px) {
   .malcafe-reservation-page {
     padding-top: 150px;
+  }
+}
+
+.malcafe-hero-tight .sb-main-title-frame {
+  padding: 160px 0 70px;
+}
+
+.malcafe-gallery-card .sb-cover-frame {
+  height: 260px;
+  padding-bottom: 0;
+}
+
+.malcafe-gallery-card .sb-cover-frame img,
+.malcafe-event-card .sb-cover-frame img,
+.malcafe-news-card .sb-cover-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.malcafe-review-form,
+.malcafe-modern-card,
+.malcafe-career-panel,
+.malcafe-partnership-form {
+  border: 1px solid #f1e6c8;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 45px rgba(35, 30, 65, 0.08);
+}
+
+.malcafe-rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+
+.malcafe-rating input {
+  display: none;
+}
+
+.malcafe-rating label {
+  color: #d8d8df;
+  cursor: pointer;
+  font-size: 30px;
+  line-height: 1;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.malcafe-rating input:checked ~ label,
+.malcafe-rating label:hover,
+.malcafe-rating label:hover ~ label {
+  color: #F5C332;
+  transform: translateY(-2px);
+}
+
+.malcafe-action-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  padding: 34px;
+  border-radius: 28px;
+  border: 1px solid rgba(245, 195, 50, .28);
+  background: linear-gradient(135deg, #fff 0%, #fff8df 100%);
+  box-shadow: 0 18px 42px rgba(35, 30, 65, .08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.malcafe-action-card:hover,
+.malcafe-community-card:hover,
+.malcafe-partner-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 56px rgba(35, 30, 65, .13);
+}
+
+.malcafe-action-icon,
+.malcafe-wa-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #F5C332;
+  color: #231E41;
+  box-shadow: 0 10px 24px rgba(245, 195, 50, .32);
+}
+
+.malcafe-wa-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 1px solid #F5C332;
+  border-radius: 999px;
+  color: #231E41;
+  font-weight: 700;
+  transition: all .25s ease;
+}
+
+.malcafe-wa-button:hover {
+  background: #F5C332;
+  color: #231E41;
+  transform: translateY(-2px);
+}
+
+.malcafe-community-card,
+.malcafe-partner-card,
+.malcafe-role-card {
+  border: 1px solid #f0eadf;
+  border-radius: 22px;
+  background: #fff;
+  padding: 28px;
+  box-shadow: 0 14px 34px rgba(35, 30, 65, .07);
+  transition: all .25s ease;
+}
+
+.malcafe-story-section {
+  position: relative;
+  overflow: hidden;
+  background: #fff8e5;
+  border-radius: 42px;
+  padding: 110px 36px;
+}
+
+.malcafe-story-content {
+  position: relative;
+  z-index: 5;
+}
+
+.malcafe-story-section:before,
+.malcafe-story-section:after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  background: rgba(245, 195, 50, .28);
+}
+
+.malcafe-story-section:before {
+  width: 210px;
+  height: 210px;
+  left: -70px;
+  bottom: -80px;
+}
+
+.malcafe-story-section:after {
+  width: 160px;
+  height: 160px;
+  right: 12%;
+  top: 40px;
+}
+
+.malcafe-story-img {
+  position: absolute;
+  z-index: 1;
+  width: clamp(170px, 16vw, 240px);
+  aspect-ratio: 4 / 3;
+  border-radius: 42% 58% 48% 52%;
+  object-fit: cover;
+  filter: drop-shadow(0 24px 34px rgba(35, 30, 65, .12));
+}
+
+.malcafe-story-img-left {
+  left: -18px;
+  bottom: 32px;
+}
+
+.malcafe-story-img-right {
+  right: 3%;
+  top: 44px;
+  width: clamp(180px, 17vw, 250px);
+}
+
+.malcafe-mission-card {
+  border-radius: 32px;
+  background: #231E41;
+  color: #fff;
+  padding: 54px;
+  min-height: 360px;
+}
+
+.malcafe-mission-img {
+  width: 100%;
+  border-radius: 32px;
+  transform: rotate(2.5deg);
+  box-shadow: 0 24px 50px rgba(35, 30, 65, .14);
+}
+
+.malcafe-reservation-hero {
+  padding: 190px 0 90px;
+  background: linear-gradient(135deg, #fff 0%, #fff7df 100%);
+}
+
+.malcafe-reservation-card {
+  border-radius: 28px;
+  background: #fff;
+  padding: 34px;
+  box-shadow: 0 20px 48px rgba(35, 30, 65, .09);
+}
+
+.malcafe-reservation-card .form-control,
+.malcafe-reservation-card select,
+.malcafe-reservation-card textarea {
+  border-radius: 14px;
+  border-color: #ece6d8;
+  min-height: 52px;
+}
+
+.malcafe-more-btn:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+}
+
+.malcafe-dropdown-menu {
+  border-top: 3px solid #F5C332;
+}
+
+@media (max-width: 992px) {
+  .malcafe-hero-tight .sb-main-title-frame {
+    padding: 130px 0 50px;
+  }
+
+  .malcafe-story-section {
+    padding: 70px 24px;
+  }
+
+  .malcafe-story-img {
+    width: 150px;
+    opacity: .32;
+    margin: 0;
+  }
+
+  .malcafe-story-img-left {
+    left: -28px;
+    bottom: 18px;
+  }
+
+  .malcafe-story-img-right {
+    right: -18px;
+    top: 20px;
+    width: 160px;
+  }
+}
+
+@media (max-width: 575px) {
+  .malcafe-story-img {
+    display: none;
   }
 }
 
@@ -4392,4 +4707,28 @@ illustration 9
   .malcafe-booking-button {
     width: 100%;
   }
+}
+
+.breadcrumb-box {
+    background: #e8bb2c;
+    padding: 20px 30px;
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.breadcrumb-box a {
+    color: #8a6d1d;
+    text-decoration: none;
+}
+
+.breadcrumb-box span {
+    margin: 0 8px;
+}
+
+.sb-suptitle span {
+    display: inline-block;
+    background: #f3f3f3;
+    padding: 8px 12px;
+    line-height: 1;
 }

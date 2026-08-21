@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Event;
 use App\Models\Gallery;
 use App\Models\Menu;
 use App\Models\MenuCategory;
+use App\Models\News;
 use App\Models\Promo;
 use App\Models\Testimonial;
 use App\Models\WebsiteSetting;
@@ -37,6 +39,8 @@ class HomeController extends Controller
                 ->take(3)
                 ->get(),
             'galleries' => Gallery::latest()->take(6)->get(),
+            'events' => Event::where('is_active', true)->latest()->take(6)->get(),
+            'newsItems' => News::where('is_published', true)->latest()->take(3)->get(),
             'testimonials' => Testimonial::latest()->take(3)->get(),
         ]);
     }
