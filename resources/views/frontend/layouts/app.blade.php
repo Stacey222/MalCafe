@@ -298,6 +298,9 @@
     <script src="{{ asset('assets/frontend/js/plugins/sticky.js') }}"></script>
     <script src="{{ asset('assets/frontend/js/plugins/mapbox.min.js') }}"></script>
     <script src="{{ asset('assets/frontend/js/plugins/fancybox.min.js') }}"></script>
+    <script>
+        window.MALCAFE_MAPBOX_TOKEN = @json(env('MAPBOX_PUBLIC_TOKEN'));
+    </script>
     <script src="{{ asset('assets/frontend/js/main.js') }}"></script>
     <script>
         window.addEventListener('load', function () {
